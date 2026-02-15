@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://djyskdgdhj80v"]
+
+[ext_resource type="Script" uid="uid://1mu8wo2nkiwx" path="res://Mobs/vrag.gd" id="1_ejdbh"]
+[ext_resource type="Texture2D" uid="uid://daemk42yvc6p1" path="res://asset/green_snake.png" id="2_ufark"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6h2l"]
+size = Vector2(26, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyvcf"]
+atlas = ExtResource("2_ufark")
+region = Rect2(0, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdyy6"]
+atlas = ExtResource("2_ufark")
+region = Rect2(30, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reifw"]
+atlas = ExtResource("2_ufark")
+region = Rect2(60, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lirj"]
+atlas = ExtResource("2_ufark")
+region = Rect2(90, 0, 26, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y6h2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyvcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdyy6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_reifw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lirj")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="Vrag" type="CharacterBody2D" unique_id=1673282866]
+script = ExtResource("1_ejdbh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=650321651]
+scale = Vector2(0.995, 1)
+shape = SubResource("RectangleShape2D_y6h2l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=93431830]
+sprite_frames = SubResource("SpriteFrames_y6h2l")
+animation = &"run"
+autoplay = "run"

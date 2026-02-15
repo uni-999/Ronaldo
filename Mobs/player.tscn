@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://brhau74spfett"]
+
+[ext_resource type="Script" uid="uid://wjhq0kxb8dph" path="res://Mobs/player.gd" id="1_81uiu"]
+[ext_resource type="Texture2D" uid="uid://daemk42yvc6p1" path="res://asset/green_snake.png" id="2_ibny3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xiyvn"]
+size = Vector2(26, 9.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ic5k"]
+atlas = ExtResource("2_ibny3")
+region = Rect2(0, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5a1ss"]
+atlas = ExtResource("2_ibny3")
+region = Rect2(30, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nelpn"]
+atlas = ExtResource("2_ibny3")
+region = Rect2(60, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upjdj"]
+atlas = ExtResource("2_ibny3")
+region = Rect2(90, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81uiu"]
+atlas = ExtResource("2_ibny3")
+region = Rect2(60, 0, 26, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j2bpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ic5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5a1ss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nelpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upjdj")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81uiu")
+}],
+"loop": true,
+"name": &"start",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=121849489 groups=["player"]]
+script = ExtResource("1_81uiu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2009102059]
+scale = Vector2(1, 0.95)
+shape = SubResource("RectangleShape2D_xiyvn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1382877953]
+sprite_frames = SubResource("SpriteFrames_j2bpl")
+animation = &"run"
+autoplay = "run"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1469113562]
